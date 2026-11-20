@@ -127,13 +127,23 @@ export default function AboutPage() {
           <p className="scarlet">Independent coverage</p>
           <ul>
             <li>
+              <a href="https://greenpointers.com/2026/09/14/new-festival-filmshow-brings-shorts-and-live-performances-to-rollin-studios-this-fall/" target="_blank" rel="noopener noreferrer">
+                Greenpointers on Filmshow
+              </a>
+            </li>
+            <li>
               <a href="https://www.leagueoffilmmakers.com/toy-gun-throws-a-birthday-party-at-the-end-of-the-world/" target="_blank" rel="noopener noreferrer">
-                Toy Gun filmmaker interview
+                League of Filmmakers: Toy Gun interview
               </a>
             </li>
             <li>
               <a href="https://www.timesunion.com/movies/article/saratoga-film-showcase-21298774.php" target="_blank" rel="noopener noreferrer">
                 Times Union filmmaker profile
+              </a>
+            </li>
+            <li>
+              <a href="https://queensworldfilmfestival.org/keenan-gray-queens-world-film-festival-alumni-on-the-move/" target="_blank" rel="noopener noreferrer">
+                Queens World Film Festival filmmaker spotlight
               </a>
             </li>
           </ul>
