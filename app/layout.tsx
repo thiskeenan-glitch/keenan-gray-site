@@ -146,6 +146,7 @@ gtag('config', ${JSON.stringify(gaMeasurementId)});
 `,
               }}
             />
+            <script defer src="/video-telemetry.js" />
             <script
               async
               src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(
