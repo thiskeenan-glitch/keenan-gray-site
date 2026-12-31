@@ -148,9 +148,9 @@ export const projects: Project[] = [
     summary: "Cinematic branded film for Jim Beam.",
     description:
       "A 2026 Jim Beam commercial directed by Keenan Gray, built around a moody cinematic world for the bourbon brand.",
-    metaTitle: "Jim Beam Commercial | Keenan Gray Director",
+    metaTitle: "Jim Beam Spec Commercial | Keenan Gray Director",
     metaDescription:
-      "Jim Beam commercial directed by Keenan Gray, a Brooklyn and New York commercial director creating cinematic branded films.",
+      "Independent Jim Beam spec commercial directed by Keenan Gray, a Brooklyn and New York commercial director creating cinematic branded films.",
     keywords: [
       "Jim Beam commercial",
       "commercial director",
