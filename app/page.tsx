@@ -149,8 +149,8 @@ export default function Home() {
         </Link>
         <div>
           <p>
-            Keenan Gray is a mountain-born, Brooklyn-based film director whose
-            work combines the physicality of his twelve years as a circus
+            Brooklyn-based film director working across narrative films, commercials and comedy.
+            Mountain-born, Keenan Gray combines the physicality of his twelve years as a circus
             performer with the sharp comedic instincts he developed at{" "}
             <em>Saturday Night Live</em>. He explores outlandish concepts with
             emotional authenticity, directing loosely enough for performances to
