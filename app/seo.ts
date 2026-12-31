@@ -61,8 +61,8 @@ export function personSchema(): SchemaValue {
     ],
     sameAs: [
       ...socialLinks.map((link) => link.href),
-      site.filmshow,
     ],
+    worksFor: { "@type": "Organization", "@id": "https://bydenne.com/#organization", name: "Denne", url: "https://bydenne.com" },
     subjectOf: [
       {
         "@type": "Article",
@@ -218,7 +218,7 @@ export function projectCreativeWorkSchema(project: Project): SchemaValue {
     name: project.title,
     headline: project.metaTitle ?? `${project.title} by Keenan Gray`,
     url,
-    description: project.metaDescription ?? project.description,
+    description: project.slug === "jim-beam" ? "An independent Jim Beam spec commercial directed by Keenan Gray." : project.metaDescription ?? project.description,
     abstract: project.description,
     image: {
       "@type": "ImageObject",
@@ -237,7 +237,7 @@ export function projectCreativeWorkSchema(project: Project): SchemaValue {
     dateModified: project.dateModified ?? site.lastModified,
     inLanguage: "en-US",
     isPartOf: { "@id": websiteId },
-    provider: project.client
+    provider: project.client && project.slug !== "jim-beam"
       ? {
           "@type": "Organization",
           name: project.client,
