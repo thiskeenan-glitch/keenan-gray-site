@@ -108,6 +108,41 @@ window.dataLayer = window.dataLayer || [];
 function gtag(){window.dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', ${JSON.stringify(gaMeasurementId)});
+(function () {
+  if (window.__kgTracking) return;
+  window.__kgTracking = true;
+  function track(name, params) {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', name, Object.assign({ page_path: window.location.pathname }, params || {}));
+    }
+  }
+  document.addEventListener('click', function (event) {
+    var link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+    if (!link) return;
+    try {
+      var url = new URL(link.href, location.href);
+      var host = url.hostname.replace(/^www\\./, '');
+      if (url.protocol === 'mailto:') track('contact_email_click');
+      else if (url.origin === location.origin && url.pathname.replace(/\\/$/, '') === '/contact') track('contact_cta_click');
+      else if (host === 'bydenne.com') track('denne_referral_click');
+      else if (host === 'filmshow.org') track('filmshow_referral_click');
+      else if (host === 'canva.link' && link.classList.contains('personal-deck-link')) track('director_deck_click');
+      else if (url.origin === location.origin && url.pathname.startsWith('/work/')) track('project_click', { project_path: url.pathname });
+    } catch (_) { /* Analytics must never interrupt navigation. */ }
+  }, true);
+  var started = new WeakSet();
+  document.addEventListener('focusin', function (event) {
+    var form = event.target instanceof Element ? event.target.closest('form.contact-form') : null;
+    if (form && !started.has(form)) {
+      started.add(form);
+      track('inquiry_form_start');
+    }
+  }, true);
+  document.addEventListener('submit', function (event) {
+    if (event.target instanceof HTMLFormElement && event.target.matches('form.contact-form')) track('inquiry_submit_attempt');
+  }, true);
+})();
+
 `,
               }}
             />
